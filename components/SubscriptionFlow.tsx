@@ -15,7 +15,7 @@ import {
   Edit3
 } from 'lucide-react';
 
-type Step = 'ENTER_PHONE' | 'ENTER_OTP' | 'SUCCESS';
+type Step = 'ENTER_PHONE' | 'ENTER_OTP' | 'SUCCESS' | 'ALREADY';
 
 interface SubscriptionFlowProps {
   initialPhone?: string;
@@ -105,9 +105,10 @@ export default function SubscriptionFlow({ initialPhone = '' }: SubscriptionFlow
 
       setMaskedPhone(data.phoneMasked || `${norm.slice(0, 3)}••••••${norm.slice(-2)}`);
 
-      // If already registered and active
-      if (data.alreadyRegistered || (data.valid && data.status === 'active')) {
-        setStep('SUCCESS');
+      // Already subscribed: no OTP is sent, so this page cannot prove the number is yours.
+      // Point to the app, where verifying the number links the subscription (no new charge).
+      if (data.alreadyRegistered) {
+        setStep('ALREADY');
         setIsLoading(false);
         return;
       }
@@ -178,18 +179,20 @@ export default function SubscriptionFlow({ initialPhone = '' }: SubscriptionFlow
           <div className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-xs">
             {step === 'ENTER_PHONE' && '1'}
             {step === 'ENTER_OTP' && '2'}
-            {step === 'SUCCESS' && '✓'}
+            {(step === 'SUCCESS' || step === 'ALREADY') && '✓'}
           </div>
           <div>
             <h3 className="text-sm font-bold text-slate-900">
               {step === 'ENTER_PHONE' && 'Subscribe to OsudSheba'}
               {step === 'ENTER_OTP' && 'Verify Mobile OTP'}
               {step === 'SUCCESS' && 'Subscription Active'}
+              {step === 'ALREADY' && 'Already Subscribed'}
             </h3>
             <p className="text-[11px] text-slate-500 font-medium">
               {step === 'ENTER_PHONE' && '৳২/দিন (2.00 BDT/day via Robi or Airtel)'}
               {step === 'ENTER_OTP' && 'Sent via SMS to your mobile'}
               {step === 'SUCCESS' && 'Entitlement granted on carrier network'}
+              {step === 'ALREADY' && 'No new charge'}
             </p>
           </div>
         </div>
@@ -443,12 +446,49 @@ export default function SubscriptionFlow({ initialPhone = '' }: SubscriptionFlow
           <div className="text-left p-3.5 rounded-xl bg-slate-50 border border-slate-100 text-xs text-slate-600 space-y-1.5">
             <p className="font-bold text-slate-800">What happens after you download?</p>
             <ol className="list-decimal list-inside space-y-1 text-[11px] text-slate-500">
-              <li>Open OsudSheba on your Android phone.</li>
-              <li>Log in with your subscribed phone number ({maskedPhone || phone}).</li>
-              <li>The app independently verifies your active subscription and grants instant access!</li>
+              <li>Open OsudSheba on your Android phone and sign in (phone number, Google or email).</li>
+              <li>Signed in with this phone number ({maskedPhone || phone})? Your subscription is found automatically.</li>
+              <li>Signed in with Google or email? On the subscribe screen tap <strong>Already subscribed? Verify</strong> and enter the code texted to {maskedPhone || phone}. No new charge.</li>
             </ol>
           </div>
 
+        </div>
+      )}
+
+      {/* ALREADY SUBSCRIBED: nothing is granted here; the app links it after verifying the number */}
+      {step === 'ALREADY' && (
+        <div className="mt-6 space-y-5 text-center animate-fade-in">
+          <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+            <CheckCircle2 className="w-9 h-9" />
+          </div>
+          <div className="space-y-1.5">
+            <h3 className="text-xl font-extrabold text-slate-900">This number is already subscribed</h3>
+            <p className="text-xs text-slate-600">
+              {maskedPhone || phone} already has OsudSheba. You will not be charged again.
+            </p>
+          </div>
+          <a
+            href="/api/subscription/download"
+            className="w-full py-3.5 px-6 rounded-xl text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 shadow-md shadow-emerald-600/30 flex items-center justify-center gap-2"
+          >
+            <Download className="w-4 h-4" />
+            <span>Download OsudSheba (APK)</span>
+          </a>
+          <div className="text-left p-3.5 rounded-xl bg-slate-50 border border-slate-100 text-xs text-slate-600 space-y-1.5">
+            <p className="font-bold text-slate-800">To use your subscription in the app:</p>
+            <ol className="list-decimal list-inside space-y-1 text-[11px] text-slate-500">
+              <li>Install and open OsudSheba, then sign in (phone number, Google or email).</li>
+              <li>Signed in with this phone number? It is found automatically.</li>
+              <li>Otherwise tap <strong>Already subscribed? Verify</strong> and enter the code texted to this number.</li>
+            </ol>
+          </div>
+          <button
+            type="button"
+            onClick={() => { setStep('ENTER_PHONE'); setErrorMessage(null); }}
+            className="text-xs font-semibold text-slate-500 hover:text-slate-700"
+          >
+            Use a different number
+          </button>
         </div>
       )}
 

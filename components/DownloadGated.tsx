@@ -85,7 +85,7 @@ export default function DownloadGated() {
             </a>
 
             <div className="flex items-center justify-center gap-3 text-xs text-slate-500">
-              <span>Version: 1.0.0</span>
+              <span>Version: 1.0.1</span>
               <span>•</span>
               <span>Android 8.0+</span>
               <span>•</span>
@@ -125,7 +125,7 @@ export default function DownloadGated() {
             <ol className="space-y-1.5 text-xs text-slate-600 list-decimal list-inside">
               <li>Click <strong>Download OsudSheba</strong> above to download the APK.</li>
               <li>Tap the notification to open and install the package.</li>
-              <li>Open the app and log in with your phone number.</li>
+              <li>Open the app and sign in. Signed in with Google or email? Tap <strong>Already subscribed? Verify</strong> to link your number.</li>
             </ol>
           </div>
 
@@ -169,7 +169,7 @@ export default function DownloadGated() {
             </a>
 
             <div className="flex items-center justify-center gap-3 text-xs text-slate-500">
-              <span>Version: 1.0.0</span>
+              <span>Version: 1.0.1</span>
               <span>•</span>
               <span>Android 8.0+</span>
               <span>•</span>
@@ -199,7 +199,7 @@ export default function DownloadGated() {
               </li>
               <li className="flex items-start gap-2">
                 <span className="font-bold text-emerald-700 bg-emerald-50 w-5 h-5 rounded-full flex items-center justify-center shrink-0">4</span>
-                <span>Open OsudSheba. When prompted, log in with your subscribed phone number. The app verifies your active subscription and unlocks full access!</span>
+                <span>Open OsudSheba and sign in. With your subscribed phone number, the subscription is found automatically; with Google or email, tap <strong>Already subscribed? Verify</strong> and enter the code texted to your number. No new charge.</span>
               </li>
             </ol>
           </div>
