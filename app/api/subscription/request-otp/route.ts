@@ -55,6 +55,21 @@ export async function POST(req: NextRequest) {
     });
 
     const data = await response.json();
+
+    // Already subscribed: the server sends a download pass instead of an OTP. Keep it in the
+    // same cookie the OTP step uses, so the download link works straight away.
+    if (response.ok && data.success && data.downloadToken) {
+      const res = NextResponse.json(data, { status: 200 });
+      res.cookies.set('osudsheba_download_token', data.downloadToken, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'lax',
+        maxAge: 24 * 60 * 60,
+        path: '/',
+      });
+      return res;
+    }
+
     return NextResponse.json(data, { status: response.status });
   } catch (err: unknown) {
     const errorMsg = err instanceof Error ? err.message : String(err);

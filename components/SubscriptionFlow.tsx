@@ -455,16 +455,16 @@ export default function SubscriptionFlow({ initialPhone = '' }: SubscriptionFlow
         </div>
       )}
 
-      {/* ALREADY SUBSCRIBED: nothing is granted here; the app links it after verifying the number */}
+      {/* ALREADY SUBSCRIBED: the server gave a download pass instead of an OTP; download now */}
       {step === 'ALREADY' && (
         <div className="mt-6 space-y-5 text-center animate-fade-in">
           <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
             <CheckCircle2 className="w-9 h-9" />
           </div>
           <div className="space-y-1.5">
-            <h3 className="text-xl font-extrabold text-slate-900">This number is already subscribed</h3>
+            <h3 className="text-xl font-extrabold text-slate-900">You are already subscribed</h3>
             <p className="text-xs text-slate-600">
-              {maskedPhone || phone} already has OsudSheba. You will not be charged again.
+              {maskedPhone || phone} already has OsudSheba, so there is no new charge. Your download is ready.
             </p>
           </div>
           <a
@@ -475,7 +475,7 @@ export default function SubscriptionFlow({ initialPhone = '' }: SubscriptionFlow
             <span>Download OsudSheba (APK)</span>
           </a>
           <div className="text-left p-3.5 rounded-xl bg-slate-50 border border-slate-100 text-xs text-slate-600 space-y-1.5">
-            <p className="font-bold text-slate-800">To use your subscription in the app:</p>
+            <p className="font-bold text-slate-800">After installing:</p>
             <ol className="list-decimal list-inside space-y-1 text-[11px] text-slate-500">
               <li>Install and open OsudSheba, then sign in (phone number, Google or email).</li>
               <li>Signed in with this phone number? It is found automatically.</li>
