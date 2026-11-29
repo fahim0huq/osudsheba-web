@@ -14,7 +14,7 @@ export default function Hero() {
         <div className="animate-rise text-center lg:text-left">
           <p className="inline-flex items-center gap-2 rounded-full border border-brand-line bg-white px-3.5 py-1.5 text-sm font-medium text-brand-dark">
             <span className="h-1.5 w-1.5 rounded-full bg-brand" />
-            For Robi &amp; Airtel · <span className="bn">৳২/দিন</span>
+            For Robi &amp; Cirkle · <span className="bn">৳২/দিন</span>
           </p>
 
           <h1 className="mt-6 text-4xl font-semibold leading-[1.1] tracking-tight text-ink sm:text-5xl lg:text-6xl">

@@ -67,7 +67,7 @@ export default function Footer() {
       <div className="border-t border-line">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-xs text-faint sm:flex-row sm:justify-between sm:px-6">
           <p>© {new Date().getFullYear()} OsudSheba. All rights reserved.</p>
-          <p>Billing on Robi and Airtel through BDApps (AppsPro).</p>
+          <p>Billing on Robi and Cirkle through BDApps (AppsPro).</p>
         </div>
       </div>
     </footer>

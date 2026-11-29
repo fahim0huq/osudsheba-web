@@ -3,7 +3,7 @@ import React from 'react';
 const STEPS = [
   {
     title: 'Subscribe with your number',
-    text: 'Enter your Robi or Airtel number and the code we text you. ৳2 a day comes from your mobile balance.',
+    text: 'Enter your Robi or Cirkle number and the code we text you. ৳2 a day comes from your mobile balance.',
   },
   {
     title: 'Install the app',

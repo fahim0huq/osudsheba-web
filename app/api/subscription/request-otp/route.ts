@@ -39,7 +39,7 @@ export async function POST(req: NextRequest) {
         { 
           success: false, 
           error: 'UNSUPPORTED_OPERATOR', 
-          message: 'Please provide an 11-digit Robi (018) or Airtel (016) mobile number.' 
+          message: 'Please provide an 11-digit Robi (018) or Cirkle (016) mobile number.' 
         },
         { status: 400 }
       );

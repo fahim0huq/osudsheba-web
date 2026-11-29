@@ -21,13 +21,13 @@ const FAQS: FAQItem[] = [
     id: 'price',
     q: 'How much does it cost?',
     qBn: 'খরচ কত?',
-    a: '৳2 per day plus VAT, SD and SC, taken from your Robi or Airtel balance. It renews daily. There is no contract and no bank card.',
+    a: '৳2 per day plus VAT, SD and SC, taken from your Robi or Cirkle balance. It renews daily. There is no contract and no bank card.',
   },
   {
     id: 'operators',
     q: 'Which mobile numbers can subscribe?',
     qBn: 'কোন নম্বর দিয়ে সাবস্ক্রাইব করা যায়?',
-    a: 'Robi numbers starting with 018 and Airtel numbers starting with 016.',
+    a: 'Robi numbers starting with 018 and Cirkle numbers starting with 016.',
   },
   {
     id: 'subscribe',

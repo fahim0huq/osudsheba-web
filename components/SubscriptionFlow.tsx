@@ -59,7 +59,7 @@ export default function SubscriptionFlow({ initialPhone = '' }: SubscriptionFlow
   if (cleanDigits.startsWith('018') || cleanDigits.startsWith('88018')) {
     detectedCarrier = 'Robi Bangladesh';
   } else if (cleanDigits.startsWith('016') || cleanDigits.startsWith('88016')) {
-    detectedCarrier = 'Airtel Bangladesh';
+    detectedCarrier = 'Cirkle';
   } else if (cleanDigits.length >= 3) {
     detectedCarrier = 'Unsupported Operator';
   }
@@ -84,7 +84,7 @@ export default function SubscriptionFlow({ initialPhone = '' }: SubscriptionFlow
     }
 
     if (!norm.startsWith('018') && !norm.startsWith('016')) {
-      setErrorMessage('Carrier billing currently supports Robi (018) and Airtel (016) numbers only.');
+      setErrorMessage('Carrier billing currently supports Robi (018) and Cirkle (016) numbers only.');
       return;
     }
 
@@ -189,7 +189,7 @@ export default function SubscriptionFlow({ initialPhone = '' }: SubscriptionFlow
               {step === 'ALREADY' && 'Already Subscribed'}
             </h3>
             <p className="text-[11px] text-slate-500 font-medium">
-              {step === 'ENTER_PHONE' && '৳২/দিন (2.00 BDT/day via Robi or Airtel)'}
+              {step === 'ENTER_PHONE' && '৳২/দিন (2.00 BDT/day via Robi or Cirkle)'}
               {step === 'ENTER_OTP' && 'Sent via SMS to your mobile'}
               {step === 'SUCCESS' && 'Entitlement granted on carrier network'}
               {step === 'ALREADY' && 'No new charge'}
@@ -218,7 +218,7 @@ export default function SubscriptionFlow({ initialPhone = '' }: SubscriptionFlow
               Enter Your Mobile Number
             </label>
             <p className="text-xs text-slate-500">
-              Enter your Robi (018) or Airtel (016) SIM number
+              Enter your Robi (018) or Cirkle (016) SIM number
             </p>
 
             <div className="relative mt-2">
@@ -414,7 +414,7 @@ export default function SubscriptionFlow({ initialPhone = '' }: SubscriptionFlow
             </div>
             <div className="flex items-center justify-between">
               <span className="text-slate-500">Carrier Fee:</span>
-              <span className="text-emerald-800 font-semibold">৳2.00 / day (Robi/Airtel)</span>
+              <span className="text-emerald-800 font-semibold">৳2.00 / day (Robi/Cirkle)</span>
             </div>
             <div className="flex items-center justify-between">
               <span className="text-slate-500">Status:</span>

@@ -34,7 +34,7 @@ export default function PrivacyPage() {
               <span>1. Zero Password / Zero Website Account Architecture</span>
             </h2>
             <p>
-              The OsudSheba website does not require users to create accounts with email addresses, passwords, or social media logins. Your identity for the website subscription flow is strictly your mobile phone number (Robi or Airtel Bangladesh) authenticated through a one-time SMS OTP.
+              The OsudSheba website does not require users to create accounts with email addresses, passwords, or social media logins. Your identity for the website subscription flow is strictly your mobile phone number (Robi or Cirkle) authenticated through a one-time SMS OTP.
             </p>
           </section>
 

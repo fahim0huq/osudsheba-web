@@ -5,7 +5,7 @@ import SubscriptionFlow from '@/components/SubscriptionFlow';
 
 export const metadata = {
   title: 'Subscribe · OsudSheba',
-  description: 'Subscribe to OsudSheba with your Robi or Airtel number: ৳2 a day from your mobile balance.',
+  description: 'Subscribe to OsudSheba with your Robi or Cirkle number: ৳2 a day from your mobile balance.',
 };
 
 const POINTS = [
@@ -25,7 +25,7 @@ export default function SubscribePage() {
             Start with your phone number
           </h1>
           <p className="mt-5 max-w-lg text-lg leading-relaxed text-muted">
-            Enter your Robi (018) or Airtel (016) number and the code we text you. Then download the app and sign in.
+            Enter your Robi (018) or Cirkle (016) number and the code we text you. Then download the app and sign in.
           </p>
 
           <ul className="mt-9 space-y-3.5">

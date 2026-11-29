@@ -98,9 +98,9 @@ export default function DownloadGated() {
             <div className="flex items-start gap-2.5">
               <Lock className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
               <div>
-                <h4 className="font-bold text-amber-950 text-sm">Carrier Subscription (Robi / Airtel)</h4>
+                <h4 className="font-bold text-amber-950 text-sm">Carrier Subscription (Robi / Cirkle)</h4>
                 <p className="text-amber-800 text-xs mt-1 leading-relaxed">
-                  OsudSheba Premium features (voice reminders, automated SMS alerts) require an active ৳২/day subscription on your Robi or Airtel SIM. You can subscribe on the web or inside the app.
+                  OsudSheba Premium features (voice reminders, automated SMS alerts) require an active ৳২/day subscription on your Robi or Cirkle SIM. You can subscribe on the web or inside the app.
                 </p>
               </div>
             </div>

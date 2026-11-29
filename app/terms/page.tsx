@@ -57,7 +57,7 @@ export default function TermsPage() {
             </p>
             <ul className="list-disc list-inside space-y-1 text-slate-600 pl-2">
               <li><strong>Daily Fee:</strong> ৳২.০০ (2.00 BDT) per calendar day plus applicable government VAT, Supplementary Duty (SD), and Surcharge (SC).</li>
-              <li><strong>Eligible Carriers:</strong> Robi Axiata Limited and Airtel Bangladesh.</li>
+              <li><strong>Eligible Carriers:</strong> Robi Axiata Limited and Cirkle.</li>
               <li><strong>Billing Mechanism:</strong> Charges are automatically deducted from your prepaid balance or added to your postpaid mobile bill.</li>
             </ul>
           </section>

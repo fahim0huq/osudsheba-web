@@ -24,7 +24,7 @@ export default function PricingCard() {
           <p className="text-sm font-semibold text-brand">Pricing</p>
           <h2 className="mt-2 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">One simple price</h2>
           <p className="mt-4 max-w-lg text-lg leading-relaxed text-muted">
-            Paid from your Robi or Airtel balance. No bank card, no contract. Stop whenever you like.
+            Paid from your Robi or Cirkle balance. No bank card, no contract. Stop whenever you like.
           </p>
 
           <dl className="mt-10 space-y-4">

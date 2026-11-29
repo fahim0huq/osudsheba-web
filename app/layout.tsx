@@ -26,14 +26,14 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: "OsudSheba · ওষুধসেবা — Medicine reminders for your family",
-  description: "One alarm at every meal time for all your medicines, in Bangla or English. Family members can follow doses and send a reminder. ৳2/day on Robi and Airtel.",
+  description: "One alarm at every meal time for all your medicines, in Bangla or English. Family members can follow doses and send a reminder. ৳2/day on Robi and Cirkle.",
   keywords: [
     "OsudSheba",
     "ওষুধসেবা",
     "Medicine reminder Bangladesh",
     "Bangla voice medication reminder",
     "Prescription scan Bangladesh",
-    "Robi Airtel medication app",
+    "Robi Cirkle medication app",
     "Family medicine reminders Bangladesh"
   ],
   authors: [{ name: "OsudSheba Healthcare" }],
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "OsudSheba - Never Miss Your Medicine Again",
-    description: "One alarm at every meal time for all your medicines, in Bangla or English. ৳2/day on Robi and Airtel.",
+    description: "One alarm at every meal time for all your medicines, in Bangla or English. ৳2/day on Robi and Cirkle.",
     url: "https://www.osudsheba.com",
     siteName: "OsudSheba",
     locale: "bn_BD",
