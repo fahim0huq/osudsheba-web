@@ -49,7 +49,7 @@ export default function DownloadGated() {
       {isLoading && (
         <div className="p-12 text-center bg-white rounded-3xl border border-slate-200 shadow-sm space-y-3">
           <RefreshCw className="w-8 h-8 text-emerald-600 animate-spin mx-auto" />
-          <p className="text-sm font-semibold text-slate-700">Verifying subscription entitlement...</p>
+          <p className="text-sm font-semibold text-slate-700">Checking your subscription…</p>
           <p className="text-xs text-slate-400">Checking your carrier subscription session</p>
         </div>
       )}
@@ -85,9 +85,9 @@ export default function DownloadGated() {
             </a>
 
             <div className="flex items-center justify-center gap-3 text-xs text-slate-500">
-              <span>Version: 1.0.1</span>
+              <span>Version 1.0.2</span>
               <span>•</span>
-              <span>Android 8.0+</span>
+              <span>Android 7.0 or newer</span>
               <span>•</span>
               <span>88.3 MB APK</span>
             </div>
@@ -169,9 +169,9 @@ export default function DownloadGated() {
             </a>
 
             <div className="flex items-center justify-center gap-3 text-xs text-slate-500">
-              <span>Version: 1.0.1</span>
+              <span>Version 1.0.2</span>
               <span>•</span>
-              <span>Android 8.0+</span>
+              <span>Android 7.0 or newer</span>
               <span>•</span>
               <span>APK Package</span>
             </div>
@@ -208,7 +208,7 @@ export default function DownloadGated() {
           <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/60 text-[11px] text-slate-500 text-left space-y-1">
             <div className="flex items-center gap-1.5 font-semibold text-slate-700">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-              <span>App-Level Security & Verification</span>
+              <span>Your subscription is checked in the app</span>
             </div>
             <p>
               The OsudSheba application independently verifies your carrier subscription against the backend. If an unverified or unsubscribed mobile number is used inside the app, premium features remain securely gated until subscribed.

@@ -1,9 +1,10 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { Plus } from 'lucide-react';
 
 interface FAQItem {
+  id: string;
   q: string;
   qBn: string;
   a: string;
@@ -11,93 +12,100 @@ interface FAQItem {
 
 const FAQS: FAQItem[] = [
   {
-    q: "What is OsudSheba?",
-    qBn: "ওষুধসেবা কী?",
-    a: "OsudSheba is an intelligent medication management and reminder application designed specifically for Bangladeshi families. It provides full-screen medication alarms, crystal-clear spoken Bangla voice guidance, smart grouping of simultaneous doses, AI prescription reading, and family caregiver notifications.",
+    id: 'what',
+    q: 'What is OsudSheba?',
+    qBn: 'ওষুধসেবা কী?',
+    a: 'A medicine reminder app for older adults and their families in Bangladesh. At each meal time one alarm lists every medicine that is due, in Bangla or English, and family members can follow doses from their own phones.',
   },
   {
-    q: "How much does OsudSheba Premium cost?",
-    qBn: "ওষুধসেবা প্রিমিয়ামের খরচ কত?",
-    a: "OsudSheba Premium costs exactly ৳২.০০ (2.00 BDT) per day (plus government taxes/VAT/SD). There are no long-term contracts, hidden fees, or international card requirements.",
+    id: 'price',
+    q: 'How much does it cost?',
+    qBn: 'খরচ কত?',
+    a: '৳2 per day plus VAT, SD and SC, taken from your Robi or Airtel balance. It renews daily. There is no contract and no bank card.',
   },
   {
-    q: "Which mobile operators are supported?",
-    qBn: "কোন কোন মোবাইল অপারেটর সাপোর্ট করে?",
-    a: "OsudSheba currently supports Robi (018) and Airtel (016) mobile numbers in Bangladesh through BDApps / AppsPro carrier billing. Charges are deducted directly from your regular prepaid or postpaid mobile balance.",
+    id: 'operators',
+    q: 'Which mobile numbers can subscribe?',
+    qBn: 'কোন নম্বর দিয়ে সাবস্ক্রাইব করা যায়?',
+    a: 'Robi numbers starting with 018 and Airtel numbers starting with 016.',
   },
   {
-    q: "Why does the website not require a password or user account?",
-    qBn: "ওয়েবসাইটে কেন পাসওয়ার্ড বা অ্যাকাউন্টের প্রয়োজন নেই?",
-    a: "Your mobile phone number is your identity. When you subscribe on the website, carrier billing is confirmed via a one-time SMS OTP sent to your phone. When you install and open the downloaded Android app, the app verifies your subscribed phone number with the backend to grant access. No website passwords or email signups are required.",
+    id: 'subscribe',
+    q: 'How do I subscribe?',
+    qBn: 'কীভাবে সাবস্ক্রাইব করব?',
+    a: 'On this website or inside the app: enter your number and the code we text you. You can also send START osudshebaa to 21213, or dial *213*92299#.',
   },
   {
-    q: "How does the SMS OTP verification work?",
-    qBn: "এসএমএস ওটিপি ভেরিফিকেশন কীভাবে কাজ করে?",
-    a: "When you enter your Robi or Airtel number, our backend requests an OTP from AppsPro. An official 6-digit verification code is delivered to your mobile via SMS. Entering this code confirms your subscription and immediately unlocks the app download.",
+    id: 'linking',
+    q: 'I subscribed on the website. How does the app know?',
+    qBn: 'ওয়েবসাইটে সাবস্ক্রাইব করেছি, অ্যাপে কীভাবে পাব?',
+    a: 'If you sign in to the app with that phone number, it is found automatically. If you sign in with Google or email, tap “Already subscribed? Verify” and enter the code texted to your number. You are not charged again.',
   },
   {
-    q: "How do I download and install the app after subscribing?",
-    qBn: "সাবস্ক্রাইব করার পর অ্যাপ কীভাবে ডাউনলোড করব?",
-    a: "After OTP verification, you are immediately provided an authorized download button for the official OsudSheba Android APK. Simply download the APK file to your Android phone, tap install, and open the app.",
+    id: 'offline',
+    q: 'Do I need internet?',
+    qBn: 'ইন্টারনেট লাগবে কি?',
+    a: 'Not for alarms: once your medicines are added, reminders ring without internet. Signing in, backup and family sharing need a connection.',
   },
   {
-    q: "What happens when I open the app on my phone?",
-    qBn: "অ্যাপ ওপেন করার পর কী হবে?",
-    a: "When you open OsudSheba, you simply verify or log in with your subscribed phone number. The app connects to the OsudSheba backend, confirms your active carrier subscription entitlement, and immediately grants you access to all features.",
+    id: 'lapse',
+    q: 'What happens if my balance runs out?',
+    qBn: 'ব্যালেন্স শেষ হলে কী হবে?',
+    a: 'Alarms for the medicines you already added keep ringing, so nobody misses a dose. Adding or changing medicines, scanning and family sharing need an active subscription.',
   },
   {
-    q: "Can someone who hasn't subscribed use the app?",
-    qBn: "সাবস্ক্রাইব না করে কি অ্যাপ ব্যবহার করা যাবে?",
-    a: "No. The OsudSheba application independently verifies every user's subscription entitlement with the backend. If an unverified or unsubscribed mobile number is used, the application prompts the user to activate their subscription.",
+    id: 'privacy',
+    q: 'Who can see my medicines?',
+    qBn: 'আমার ওষুধের তথ্য কে দেখতে পারে?',
+    a: 'Only you, unless you approve a family member. Your medicines are saved on your phone and, with backup on, in your own account. You can delete your account and data from Settings at any time.',
   },
   {
-    q: "How can I cancel my subscription?",
-    qBn: "সাবস্ক্রিপশন বাতিল বা আনসাবস্ক্রাইব করবেন কীভাবে?",
-    a: "You can cancel your subscription at any time. Simply use the standard BDApps cancellation USSD/SMS codes from your mobile operator, or cancel directly from the settings screen inside the OsudSheba app. Carrier billing stops immediately.",
+    id: 'cancellation',
+    q: 'How do I cancel?',
+    qBn: 'কীভাবে বাতিল করব?',
+    a: 'Send STOP osudshebaa to 21213, tap Unsubscribe in the app’s settings (Subscription & Premium), or use appspro.dev/unsubscribe. Daily charges stop.',
+  },
+  {
+    id: 'doctor',
+    q: 'Does OsudSheba replace my doctor?',
+    qBn: 'ওষুধসেবা কি ডাক্তারের বিকল্প?',
+    a: 'No. It reminds you to take what your doctor prescribed. Always follow your doctor’s or pharmacist’s advice, and in an emergency call 999.',
   },
 ];
 
 export default function FAQAccordion({ limit }: { limit?: number }) {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
-
-  const displayedFaqs = limit ? FAQS.slice(0, limit) : FAQS;
-
-  const toggle = (idx: number) => {
-    setOpenIndex(openIndex === idx ? null : idx);
-  };
+  const [open, setOpen] = useState<string | null>(null);
+  const items = limit ? FAQS.slice(0, limit) : FAQS;
 
   return (
-    <div className="w-full max-w-3xl mx-auto space-y-3.5">
-      {displayedFaqs.map((faq, idx) => {
-        const isOpen = openIndex === idx;
+    <div className="mx-auto w-full max-w-3xl divide-y divide-line border-y border-line">
+      {items.map((f) => {
+        const isOpen = open === f.id;
         return (
-          <div
-            key={idx}
-            className="rounded-2xl border border-slate-200/90 bg-white overflow-hidden shadow-xs transition-all duration-200"
-          >
-            <button
-              type="button"
-              onClick={() => toggle(idx)}
-              className="w-full py-4.5 px-5 sm:px-6 text-left flex items-center justify-between gap-4 hover:bg-slate-50/70 transition-colors focus:outline-none"
-              aria-expanded={isOpen}
-            >
-              <div className="space-y-0.5">
-                <span className="text-sm sm:text-base font-bold text-slate-900 block">
-                  {faq.q}
+          <div key={f.id} id={f.id} className="scroll-mt-24">
+            <h3>
+              <button
+                type="button"
+                onClick={() => setOpen(isOpen ? null : f.id)}
+                aria-expanded={isOpen}
+                aria-controls={`${f.id}-answer`}
+                className="flex w-full items-start justify-between gap-6 py-6 text-left"
+              >
+                <span>
+                  <span className="block text-lg font-semibold text-ink">{f.q}</span>
+                  <span lang="bn" className="mt-0.5 block text-sm text-faint">
+                    {f.qBn}
+                  </span>
                 </span>
-                <span className="text-xs font-semibold text-emerald-600 block">
-                  {faq.qBn}
-                </span>
-              </div>
-              <div className={`w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180 bg-emerald-100 text-emerald-700' : ''}`}>
-                <ChevronDown className="w-4 h-4" />
-              </div>
-            </button>
-
+                <Plus
+                  className={`mt-1 h-5 w-5 shrink-0 text-brand transition-transform duration-200 ${isOpen ? 'rotate-45' : ''}`}
+                />
+              </button>
+            </h3>
             {isOpen && (
-              <div className="px-5 sm:px-6 pb-5 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100/80 animate-fade-in">
-                {faq.a}
-              </div>
+              <p id={`${f.id}-answer`} className="animate-fade-in pb-6 pr-10 leading-relaxed text-muted">
+                {f.a}
+              </p>
             )}
           </div>
         );

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Hind_Siliguri } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -10,24 +10,31 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
+const hind = Hind_Siliguri({
+  subsets: ["bengali", "latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-hind",
+});
+
 export const viewport: Viewport = {
-  themeColor: "#10b981",
+  themeColor: "#047857",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
 };
 
 export const metadata: Metadata = {
-  title: "OsudSheba - Smart Medicine Reminder & Bangla Voice Alerts",
-  description: "Never miss your medicine again. OsudSheba helps families in Bangladesh manage medication schedules with timely full-screen alarms, spoken Bangla voice reminders, and caregiver alerts.",
+  title: "OsudSheba · ওষুধসেবা — Medicine reminders for your family",
+  description: "One alarm at every meal time for all your medicines, in Bangla or English. Family members can follow doses and send a reminder. ৳2/day on Robi and Airtel.",
   keywords: [
     "OsudSheba",
     "ওষুধসেবা",
     "Medicine reminder Bangladesh",
     "Bangla voice medication reminder",
-    "Prescription scanner Bangladesh",
+    "Prescription scan Bangladesh",
     "Robi Airtel medication app",
-    "Caregiver alerts Bangladesh"
+    "Family medicine reminders Bangladesh"
   ],
   authors: [{ name: "OsudSheba Healthcare" }],
   creator: "OsudSheba",
@@ -38,7 +45,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "OsudSheba - Never Miss Your Medicine Again",
-    description: "Smart medication schedules, full-screen alarms, and spoken Bangla voice reminders for Robi and Airtel subscribers.",
+    description: "One alarm at every meal time for all your medicines, in Bangla or English. ৳2/day on Robi and Airtel.",
     url: "https://www.osudsheba.com",
     siteName: "OsudSheba",
     locale: "bn_BD",
@@ -56,11 +63,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} scroll-smooth`}>
+    <html lang="en" className={`${inter.variable} ${hind.variable}`}>
       <head>
         <link rel="icon" href="/favicon.png" />
       </head>
-      <body className="min-h-screen flex flex-col bg-[#fafbfc] text-slate-900 font-sans antialiased">
+      <body className="min-h-screen flex flex-col bg-canvas text-ink font-sans antialiased">
         <Navbar />
         <main className="flex-1">
           {children}
