@@ -338,17 +338,19 @@ export default function SubscriptionFlow({ initialPhone = '' }: SubscriptionFlow
               />
             </div>
 
-            {/* Sandbox Helper Hint */}
-            <div className="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200/60 text-[11px] text-amber-800 flex items-center justify-between">
-              <span>Sandbox Test Code:</span>
-              <button 
-                type="button" 
-                onClick={() => setOtp('000000')}
-                className="font-mono font-bold underline text-amber-900 hover:text-amber-700"
-              >
-                Use 000000
-              </button>
-            </div>
+            {/* Test-code shortcut: only when running on a developer's own computer, never online. */}
+            {process.env.NODE_ENV === 'development' && (
+              <div className="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200/60 text-[11px] text-amber-800 flex items-center justify-between">
+                <span>Local test code:</span>
+                <button
+                  type="button"
+                  onClick={() => setOtp('000000')}
+                  className="font-mono font-bold underline text-amber-900 hover:text-amber-700"
+                >
+                  Use 000000
+                </button>
+              </div>
+            )}
           </div>
 
           {/* Countdown & Resend Option */}
