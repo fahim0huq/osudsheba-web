@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShieldCheck, Lock, EyeOff, FileText } from 'lucide-react';
+import { ShieldCheck } from 'lucide-react';
 
 export const metadata = {
   title: "Privacy Policy - OsudSheba Healthcare",
@@ -21,7 +21,7 @@ export default function PrivacyPage() {
             Privacy Policy
           </h1>
           <p className="text-xs text-slate-500">
-            Last updated: September 2026 • OsudSheba Healthcare Application
+            Last updated: November 2026 • OsudSheba Healthcare Application
           </p>
         </div>
 
@@ -29,63 +29,66 @@ export default function PrivacyPage() {
         <div className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-8 text-sm text-slate-700 leading-relaxed">
           
           <section className="space-y-2.5">
-            <h2 className="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
-              <Lock className="w-4 h-4 text-emerald-600" />
-              <span>1. Zero Password / Zero Website Account Architecture</span>
-            </h2>
-            <p>
-              The OsudSheba website does not require users to create accounts with email addresses, passwords, or social media logins. Your identity for the website subscription flow is strictly your mobile phone number (Robi or Cirkle) authenticated through a one-time SMS OTP.
-            </p>
-          </section>
-
-          <section className="space-y-2.5">
-            <h2 className="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
-              <EyeOff className="w-4 h-4 text-emerald-600" />
-              <span>2. How Your Phone Number is Used</span>
-            </h2>
-            <p>
-              Your phone number is used exclusively for:
-            </p>
-            <ul className="list-disc list-inside space-y-1 text-slate-600 pl-2">
-              <li>Processing daily carrier billing (৳2/day) through AppsPro and BDApps.</li>
-              <li>Delivering verification SMS OTP codes.</li>
-              <li>Validating your subscription entitlement when you open the downloaded OsudSheba application.</li>
-            </ul>
-            <p>
-              We never sell, rent, or share your phone number with telemarketers or third-party advertising platforms.
-            </p>
-          </section>
-
-          <section className="space-y-2.5">
-            <h2 className="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
-              <FileText className="w-4 h-4 text-emerald-600" />
-              <span>3. Prescription Images & AI Extraction</span>
-            </h2>
-            <p>
-              When you capture or upload a prescription image using OsudSheba&apos;s AI extraction feature:
-            </p>
-            <ul className="list-disc list-inside space-y-1 text-slate-600 pl-2">
-              <li>The image is sent over TLS/HTTPS encrypted connections to our secure backend processing engine.</li>
-              <li>The text extraction identifies medicine names, strengths, and times strictly to auto-fill your reminder schedule.</li>
-              <li>Uploaded images are processed ephemerally and are not used for public model training or commercial targeting.</li>
-            </ul>
-          </section>
-
-          <section className="space-y-2.5">
             <h2 className="text-base sm:text-lg font-bold text-slate-900">
-              4. Caregiver & Family Data Sharing
+              1. Your phone number
             </h2>
             <p>
-              Caregiver features are entirely opt-in. A caregiver can only view compliance logs and receive missed dose alerts if explicitly linked by the patient or authorized by family members.
+              On this website your identity is your Robi or Cirkle number, confirmed with a one-time SMS code. The website has no accounts or passwords. Your number is used only to:
+            </p>
+            <ul className="list-disc list-inside space-y-1 text-slate-600 pl-2">
+              <li>run the daily ৳2 subscription through BDApps (AppsPro);</li>
+              <li>send you the SMS confirmation code;</li>
+              <li>let the app find your subscription.</li>
+            </ul>
+            <p>
+              We never sell, rent or share your number for advertising.
             </p>
           </section>
 
           <section className="space-y-2.5">
             <h2 className="text-base sm:text-lg font-bold text-slate-900">
-              5. Subscription Cancellation & Data Deletion
+              2. Your account in the app
             </h2>
             <p>
-              You can cancel your subscription at any time via USSD/SMS or directly within the application. If you wish to delete your schedule records, you can clear all data through the in-app settings or by contacting our support team.
+              In the app you sign in with your phone number, Google or email (through Google Firebase). This keeps your settings and, if you turn it on, your backup and family sharing tied to you.
+            </p>
+          </section>
+
+          <section className="space-y-2.5">
+            <h2 className="text-base sm:text-lg font-bold text-slate-900">
+              3. Your medicines and doses
+            </h2>
+            <ul className="list-disc list-inside space-y-1 text-slate-600 pl-2">
+              <li>Your medicines and dose history are saved on your phone.</li>
+              <li>Backup is off unless you turn it on. When it is on, they are also saved in your own account on Google Cloud (Firestore, in Mumbai) so you can restore them on a new phone.</li>
+              <li>Medicine photos you add stay on your phone and are never uploaded.</li>
+            </ul>
+          </section>
+
+          <section className="space-y-2.5">
+            <h2 className="text-base sm:text-lg font-bold text-slate-900">
+              4. Prescription scanning
+            </h2>
+            <p>
+              When you scan a prescription, the photo is read on your phone. It is not sent to our server or to any other service, and it is not used to train anything. Always check the medicines it finds before saving them.
+            </p>
+          </section>
+
+          <section className="space-y-2.5">
+            <h2 className="text-base sm:text-lg font-bold text-slate-900">
+              5. Family sharing
+            </h2>
+            <p>
+              Family sharing is off until you choose to use it. You share a code; a family member enters it, and they see nothing until you approve them. Once approved, they can see your medicines and which doses were taken, and send you a reminder. You can remove them at any time.
+            </p>
+          </section>
+
+          <section className="space-y-2.5">
+            <h2 className="text-base sm:text-lg font-bold text-slate-900">
+              6. Cancelling and deleting your data
+            </h2>
+            <p>
+              Cancel the subscription any time: send STOP osudshebaa to 21213, or tap Unsubscribe in the app’s settings. To delete everything, use Delete account in the app’s settings: your account and the data in your account are removed. Data saved only on your phone is removed when you uninstall the app.
             </p>
           </section>
 

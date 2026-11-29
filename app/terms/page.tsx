@@ -21,7 +21,7 @@ export default function TermsPage() {
             Terms of Service
           </h1>
           <p className="text-xs text-slate-500">
-            Last updated: September 2026 • OsudSheba Healthcare Application
+            Last updated: November 2026 • OsudSheba Healthcare Application
           </p>
         </div>
 
@@ -35,7 +35,7 @@ export default function TermsPage() {
               <span>CRITICAL MEDICAL DISCLAIMER</span>
             </h3>
             <p>
-              OsudSheba is solely a personal medication scheduling, reminder, and adherence assistance software. <strong>OsudSheba does not practice medicine, provide diagnosis, or prescribe drug dosages.</strong> AI prescription extraction is an informational convenience tool and may produce inaccurate transcriptions. Always verify extracted medicine names and schedules against your official printed prescription or consult a licensed physician or pharmacist.
+              OsudSheba is solely a personal medication scheduling, reminder, and adherence assistance software. <strong>OsudSheba does not practice medicine, provide diagnosis, or prescribe drug dosages.</strong> Prescription scanning is a convenience and can misread a prescription. Always check the medicines and times it finds against your printed prescription, and ask your doctor or pharmacist if unsure. OsudSheba is not an emergency service: in an emergency, call 999.
             </p>
           </div>
 
@@ -76,7 +76,7 @@ export default function TermsPage() {
               4. Subscription Cancellation
             </h2>
             <p>
-              You may terminate your subscription at any time without penalty. Cancellation can be completed via standard operator USSD/SMS codes or inside the OsudSheba mobile app settings. Following cancellation, access to premium alarms continues until the end of the current paid billing cycle.
+              You may terminate your subscription at any time without penalty. Cancellation can be completed via standard operator USSD/SMS codes or inside the OsudSheba mobile app settings. After cancelling, alarms for medicines you already added keep ringing. Adding or changing medicines, prescription scanning and family sharing need an active subscription.
             </p>
           </section>
 
