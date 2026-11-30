@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getBackendUrl } from '@/lib/backend';
+import { latestApkUrl } from '@/lib/latestApk';
 
 /**
  * GET /api/subscription/download: the APK, for subscribers only.
@@ -28,11 +29,13 @@ export async function GET(req: NextRequest) {
     const check = await fetch(checkUrl.toString(), { headers: { Accept: 'application/json' }, cache: 'no-store' });
     if (!check.ok) return subscribe('subscription_required');
 
-    const apkUrl =
+    // The newest release's APK, whatever it is named; the configured link only as a fallback.
+    const apkUrl = await latestApkUrl(
       process.env.NEXT_PUBLIC_ANDROID_DOWNLOAD_URL ||
-      process.env.ANDROID_DOWNLOAD_URL ||
-      ((await check.json()) as { downloadUrl?: string }).downloadUrl;
-    if (!apkUrl || !apkUrl.startsWith('https://')) return subscribe('download_unavailable');
+        process.env.ANDROID_DOWNLOAD_URL ||
+        ((await check.json()) as { downloadUrl?: string }).downloadUrl,
+    );
+    if (!apkUrl) return subscribe('download_unavailable');
 
     const res = NextResponse.redirect(apkUrl);
     res.headers.set('Cache-Control', 'no-store');
