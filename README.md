@@ -1,14 +1,10 @@
+<img src="docs/hero-osudsheba-web.webp" width="100%" alt="OsudSheba Web, with two app screens">
+
 # OsudSheba Web
 
 Website and subscription portal for [OsudSheba](https://github.com/fahim0huq/osudsheba-), a medicine-reminder app for older adults in Bangladesh.
 
 <!-- Add the live link here once the site loads. -->
-
-<p>
-  <img src="public/screens/home_en.png" width="200" alt="Home screen">
-  <img src="public/screens/alarm_en.png" width="200" alt="Alarm screen">
-  <img src="public/screens/medicines_en.png" width="200" alt="Medicines screen">
-</p>
 
 ## What it does
 
