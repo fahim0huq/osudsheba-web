@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# OsudSheba Web
 
-## Getting Started
+Website and subscription portal for [OsudSheba](https://github.com/fahim0huq/osudsheba-), a medicine-reminder app for older adults in Bangladesh.
 
-First, run the development server:
+<!-- Add the live link here once the site loads. -->
+
+<p>
+  <img src="public/screens/home_en.png" width="200" alt="Home screen">
+  <img src="public/screens/alarm_en.png" width="200" alt="Alarm screen">
+  <img src="public/screens/medicines_en.png" width="200" alt="Medicines screen">
+</p>
+
+## What it does
+
+- Presents the app: features, FAQ, privacy policy and terms
+- Lets a user subscribe with their phone number and a one-time code
+- Serves the newest Android build after checking the subscription
+
+## Tech
+
+Next.js (App Router), React 19, TypeScript, Tailwind CSS 4
+
+## How it works
+
+The browser only talks to the API routes in `app/api/subscription/`. They call the OsudSheba back end (Node.js and Express), which handles billing. No billing or AI secrets are stored in this project.
+
+| Route | Purpose |
+|---|---|
+| `request-otp` | Send a one-time code |
+| `verify-otp` | Check the code and subscribe |
+| `status` | Read the subscription status |
+| `download` | Serve the newest APK |
+
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env.local   # set the back-end URL
+npm install
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Test
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm test
+npm run lint
+```
